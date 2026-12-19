@@ -37,7 +37,7 @@ L'ordine e il pagamento li fai tu. Prima di pagare, mandami gli screenshot.
 1. Scarica i file della cartella `produzione/` sul Mac.
 2. Vai su **jlcpcb.com**, accedi (o crea l'account) e premi **Order now**.
 3. Premi **Add gerber file** e scegli `Gerber_Td5_OBD2.zip`.
-4. Lascia le impostazioni proposte: 2 strati, spessore 1,6 mm, quantità **5**. Il colore è a tua scelta.
+4. Lascia le impostazioni proposte (2 strati, spessore 1,6 mm, quantità **5**; il colore è a tua scelta), **tranne una**: in *Surface Finish* scegli **LeadFree HASL**. Con la finitura proposta (OSP) il montaggio *Economic* non si può selezionare (verificato da Claude il 2026-12-19).
 5. Più in basso attiva **PCB Assembly**:
    - tipo **Economic**;
    - lato **Top**;
@@ -49,6 +49,9 @@ L'ordine e il pagamento li fai tu. Prima di pagare, mandami gli screenshot.
 9. Metti nel carrello e guarda il totale. Spedizione e IVA si vedono prima del pagamento.
 
 ## Cosa costa davvero
+
+Verificato da Claude sul sito il 2026-12-19, senza account: il Gerber viene riconosciuto (2 strati, 37,72 × 28,19 mm) e 5 circuiti con LeadFree HASL costano **3,20 $** prima del montaggio. Il costo del montaggio compare solo dopo aver fatto l'accesso e caricato BOM e CPL.
+
 
 Il "circuito da 1-2 $" è solo il circuito nudo. Si aggiungono:
 - il montaggio dei componenti;
