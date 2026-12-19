@@ -4,7 +4,7 @@
 
 File di progetto con tutte le informazioni aggiornate. Va aggiornato (con un commit) a ogni decisione o modifica.
 
-Ultimo aggiornamento: 2026-12-19
+Ultimo aggiornamento: 2026-12-19 (lista AliExpress, ESP32 classico, modulo LINTTL3)
 
 ---
 
@@ -42,7 +42,7 @@ J1962 a 16 pin, vicino alla leva delle ridotte, sotto il cubby box.
 | Fase | Stato |
 |---|---|
 | 0. Ricerca protocollo Td5 e repo | ✅ fatta (`docs/protocollo-td5.md`) |
-| 1. **Versione a moduli** (senza saldature), solo centralina motore | 🔄 in corso: lista della spesa e schema dei collegamenti pronti, in attesa dell'acquisto |
+| 1. **Versione a moduli** (senza saldature), solo centralina motore | 🔄 in corso: componenti scelti dall'utente su AliExpress, schema v2 pronto, in attesa dell'acquisto |
 | 2. Firmware (moduli + futura scheda) | da fare |
 | 3. Web app iPhone (Bluefy) | da fare |
 | 4. Box stampato in 3D per i moduli | dopo l'arrivo dei moduli (servono le misure reali) |
@@ -51,53 +51,71 @@ J1962 a 16 pin, vicino alla leva delle ridotte, sotto il cubby box.
 
 ## 5. Hardware – versione a moduli
 
-### Lista della spesa (proposta, da confermare)
+### Lista della spesa (scelta dall'utente su AliExpress, 2026-12-19)
 
-I prezzi sono **stime**: Amazon blocca la lettura automatica delle pagine, quindi vanno verificati al momento dell'acquisto. Gli acquisti li fa l'utente.
+| # | Componente | Link | Note |
+|---|---|---|---|
+| 1 | ESP32-DevKitC (ESP32 classico) USB-C + kit di espansione | [AliExpress 1005012262800360](https://it.aliexpress.com/item/1005012262800360.html) | ESP32 classico invece dell'S3: va bene (Bluetooth LE e Wi-Fi ci sono) |
+| 2 | Modulo LIN/K-line Eletechsup **LINTTL3**, morsetti a vite, VIN 12 V | [AliExpress 1005006353798088](https://it.aliexpress.com/item/1005006353798088.html) | Chip TJA1021 (o il compatibile SIT1021T) |
+| 3 | Riduttore 12 V → 5 V 3 A con uscita USB-C | [AliExpress 1005007820939213](https://it.aliexpress.com/item/1005007820939213.html) | Alimenta l'ESP32 dalla sua presa USB-C |
+| 4 | Cavo OBD2 maschio, fili liberi, 30 cm | [AliExpress 1005013695658170](https://it.aliexpress.com/item/1005013695658170.html) | Colori dei fili da verificare |
+| 5 | Connettori a leva | [AliExpress 1005004838747840](https://it.aliexpress.com/item/1005004838747840.html) | Servono 2 da 5 poli |
+| 6 | Cavetti Dupont | [AliExpress 1005001621766415](https://it.aliexpress.com/item/1005001621766415.html) | Servono anche maschio-femmina, per i morsetti a vite del modulo |
+| 7 | Portafusibile volante + fusibile 1 A | – | |
+| Da aggiungere | Cavo corto USB-C ↔ USB-C | – | Dal riduttore all'ESP32, se il riduttore non lo ha già |
+| Consigliato | Diodo TVS 1.5KE20CA (bidirezionale) | – | Protezione dai picchi, si infila nelle leve |
+| Consigliato | Tester (multimetro) economico | – | Per i colori dei fili OBD e per le misure prima del primo collegamento |
+| Solo se serve | Resistenza 1 kΩ | – | Tra LIN e +12 V, se il modulo non ha il ponticello "master" |
 
-| # | Componente | Prodotto proposto | Dove | Stima |
-|---|---|---|---|---|
-| 1 | ESP32-S3 con pin già saldati + base a morsetti a vite | Lonely Binary, 3× ESP32-S3 N16R8 + basi (una a morsetti a vite). Pin maschi già saldati secondo le descrizioni | [Amazon B0FL149DGM](https://www.amazon.it/dp/B0FL149DGM) | ~30 € |
-| 2 | Modulo linea K L9637 con pin già saldati | MikroE **ISO 9141 Click** (MIKROE-4331), ponticello VCC su 3V3. MikroE dichiara di spedire le Click con i pin già saldati | [DigiKey Italia](https://www.digikey.it/it/products/detail/mikroelektronika/MIKROE-4331/13404499) · [pagina MikroE](https://www.mikroe.com/iso-9141-click) | ~8 € + spedizione |
-| 3 | Riduttore 12 V → 5 V con fili (nei Wago) | Be In Your Mind, 12 V → 5 V 3 A | [Amazon B085NQDF61](https://www.amazon.it/dp/B085NQDF61) | ~8 € |
-| 4 | Cavo OBD maschio con fili liberi | Futheda 30 cm (in alternativa XMSJSIY 1 m, con tabella colori) | [Amazon B07WSMBSL3](https://www.amazon.it/dp/B07WSMBSL3) · [Amazon B0CSSX6LYM](https://www.amazon.it/dp/B0CSSX6LYM) | ~10 € |
-| 5 | Wago a leva (2-3 da 5 poli) | Set Wago 221-412/413/415 | [Amazon B0C37CHMJJ](https://www.amazon.it/dp/B0C37CHMJJ) | ~15 € |
-| 6 | Portafusibile in linea + fusibile 1 A | Portafusibile a lama con cavo 30 cm, fusibile 1 A | [Amazon B0D2WPRGYT](https://www.amazon.it/dp/B0D2WPRGYT) | ~6 € |
-| 7 | Diodo TVS (protezione picchi) | 1.5KE20CA, bidirezionale: non ha un verso | [ricerca Amazon](https://www.amazon.it/s?k=1.5KE20CA) | ~6 € |
-| 8 | Cavetti Dupont femmina-femmina 20 cm | Keple 40 pz | [Amazon B0D83T4841](https://www.amazon.it/dp/B0D83T4841) | ~6 € |
-| 9 | Tester (multimetro) economico | Serve per verificare i colori dei fili del cavo OBD | qualsiasi | ~12 € |
-| (10) | Resistenza 510 Ω | Solo se il modulo L9637 non la ha già | assortimento resistenze | ~6 € |
+Le pagine AliExpress non sono leggibili dal server cloud: AliExpress lo rimanda al login. Le verifiche sotto vengono dalle schede tecniche dei chip e dai manuali del modulo trovati in rete.
 
-**Totale stimato: circa 95-110 €**, più alto dei 20-25 € previsti (vedi §11, decisioni aperte).
+### Verifica (a): il chip LIN regge il fast init del Td5?
+- Il fast init tiene la linea K bassa per 25 ms (±1 ms).
+- I transceiver LIN spengono il trasmettitore se TX resta basso troppo a lungo (timeout "TXD dominant").
+- **TJA1021** (NXP): timeout di 27 ms minimo, 55 ms tipico, 90 ms massimo.
+- **SIT1021**: 27 / 52 / 90 ms.
+- Quindi **25 ms < 27 ms minimo: il fast init passa**, con poco margine. Il firmware terrà l'impulso a 25 ms esatti; l'ESP32 ha una temporizzazione precisa.
+- Un utente del forum Macchina conferma che il TJA1021 funziona col fast init ISO 14230, ma non con lo slow init a 5 baud, che al Td5 non serve.
+- ⚠️ **Il vecchio TJA1020 ha un timeout più corto** (NXP lo dice nella nota AH1103) e potrebbe non andare. Alcune inserzioni scrivono "TJA1020" nel titolo, ma le specifiche dicono TJA1021. **All'arrivo va letta la sigla sul chip**: serve 1021.
+
+### Verifica (b): colori dei fili del cavo OBD
+- Non verificabili dalla pagina. Ogni venditore usa colori diversi.
+- Procedura: tester in modalità continuità (bip), un puntale nel foro del pin della spina e l'altro sul filo, per i pin 16, 4 e 7.
+- In alternativa basta la tabella colori del venditore (screenshot), confermata col tester.
 
 ### Collegamenti
 
-Schema: [`docs/img/collegamenti-moduli.jpg`](docs/img/collegamenti-moduli.jpg) (versione 1, provvisoria).
+Schema: [`docs/img/collegamenti-moduli.jpg`](docs/img/collegamenti-moduli.jpg) (versione 2, da confermare con i moduli in mano).
 
 | Da | A |
 |---|---|
-| OBD pin 16 (+12 V) | portafusibile 1 A → Wago A |
-| OBD pin 4 (massa) | Wago B |
-| OBD pin 7 (linea K) | modulo L9637, morsetto K |
-| Wago A (+12 V) | riduttore IN+, modulo L9637 VS, TVS |
-| Wago B (massa) | riduttore IN−, modulo L9637 GND, TVS |
-| Riduttore OUT+ (5 V) / OUT− | ESP32 5V / GND |
-| ESP32 3V3 / GND | modulo L9637 3.3V / GND |
-| ESP32 GPIO17 (TX) | modulo L9637 TX |
-| ESP32 GPIO18 (RX) | modulo L9637 RX |
-| Resistenza 510 Ω (se serve) | tra K e +12 V (Wago A) |
+| OBD pin 16 (+12 V) | portafusibile 1 A → leva A |
+| OBD pin 4 (massa) | leva B |
+| OBD pin 7 (linea K) | modulo LINTTL3, morsetto LIN |
+| Leva A (+12 V) | riduttore IN+, modulo VIN, (TVS) |
+| Leva B (massa) | riduttore IN−, modulo GND, (TVS) |
+| Riduttore USB-C | ESP32 USB-C (cavo USB-C ↔ USB-C) |
+| ESP32 3V3 | modulo SLP (modulo sempre attivo) |
+| ESP32 GND | modulo GND (lato logica) |
+| ESP32 GPIO17 (TX2) | modulo RX (ingresso del modulo) |
+| ESP32 GPIO16 (RX2) | modulo TX (uscita del modulo) |
+| Modulo INH | non collegato |
+
+Il verso TX/RX va confermato dalla serigrafia del modulo. Secondo il manuale, il TX del modulo va all'RX del microcontrollore.
+
+### Controlli da fare all'arrivo, prima di collegare l'ESP32
+1. Sigla del chip sul modulo: TJA1021 o SIT1021 (non TJA1020).
+2. **Tensione sul pin TX del modulo**, alimentato a 12 V e con SLP a 3,3 V: deve essere **≤ 3,3 V**. L'ESP32 non tollera 5 V. Se è 5 V, ci fermiamo e troviamo una soluzione.
+3. Se c'è un ponticello "master", per la linea K va messo su master. Se non c'è, si aggiunge la resistenza da 1 kΩ tra LIN e +12 V.
+4. Colori dei fili del cavo OBD (tester).
+5. Pin dell'ESP32 già saldati e compatibili con la scheda di espansione.
 
 ### Protezioni senza saldare
 - Fusibile 1 A sul +12 V, subito dopo la spina OBD.
-- TVS 1.5KE20CA tra +12 V e massa: assorbe i picchi.
-- Riduttore con protezioni proprie: verificare dalla scheda prodotto l'ingresso massimo, che deve essere sopra i ~28 V di intervento del TVS.
-- L'L9637 ha la linea K già protetta da sovratensioni e inversione di polarità.
-- **Staccare la spina OBD quando non si usa**: il pin 16 ha sempre 12 V. Collegare l'USB al Mac solo con la spina OBD staccata dall'auto.
-
-### Punti da verificare all'arrivo dei moduli
-- Pin del modulo ISO 9141 Click effettivamente saldati; presenza di un morsetto VS e della resistenza da 510 Ω.
-- Colori dei fili del cavo OBD (col tester).
-- Passo della base a morsetti compatibile con l'ESP32 del kit (dovrebbe esserlo: stesso kit).
+- TVS 1.5KE20CA tra +12 V e massa (consigliato: assorbe i picchi del Defender).
+- Il chip TJA1021 regge sulla linea LIN fino a ±40 V. Il riduttore va verificato sull'ingresso massimo dichiarato.
+- **Staccare la spina OBD quando non si usa**: il pin 16 ha sempre 12 V.
+- Per programmare: USB-C dal Mac all'ESP32, con la spina OBD staccata dall'auto.
 
 ## 6. Hardware – futura scheda PCB (rimandata)
 
@@ -112,6 +130,7 @@ L'ordine e i pagamenti li fa l'utente.
 
 ## 7. Firmware (Arduino / ESP32-S3)
 
+- Scheda di questa fase: **ESP32 classico** (UART2: GPIO17 TX, GPIO16 RX). La futura scheda PCB userà l'ESP32-S3: cambia solo il file di configurazione.
 - Struttura come l'articolo: BLE Nordic UART Service, nome **"TD5 Diagnostic"**, comandi testuali e risposte a righe di testo.
 - Linea K: fast init, StartCommunication, sessione diagnostica, seed-key, keep-alive ogni ≤ 1,5 s, eco scartato.
 - Dati live: giri, temperature (acqua, gasolio, aria), pressione turbo/collettore, tensione batteria, acceleratore, bilanciamento dei 5 iniettori. Il PID del gasolio iniettato è ancora da trovare.
@@ -154,12 +173,14 @@ L'ordine e i pagamenti li fa l'utente.
 | 2026-12-19 | Interfaccia collegata solo quando si usa (non fissa): niente pulsante di risveglio; deep sleep solo come protezione |
 | 2026-12-19 | Prima la versione a moduli; PCB su misura rimandato |
 | 2026-12-19 | Solo centralina motore (pin 7) per ora |
-| 2026-12-19 | Modulo linea K proposto: MikroE ISO 9141 Click. Sui moduli L9637D generici non si può verificare che i pin siano saldati |
-| 2026-12-19 | L9637 alimentato a 3,3 V: ammesso dal datasheet (VCC 3-7 V) e usato con successo su un Td5 da un progetto open source |
+| 2026-12-19 | ~~Modulo MikroE ISO 9141 Click~~ sostituito: l'utente sceglie i componenti su AliExpress |
+| 2026-12-19 | ESP32 classico DevKitC invece dell'S3 per la versione a moduli |
+| 2026-12-19 | Linea K con modulo LIN Eletechsup LINTTL3 (TJA1021): il fast init da 25 ms è compatibile (timeout minimo 27 ms) |
+| 2026-12-19 | ESP32 alimentato dal riduttore tramite USB-C |
 
 ### Aperte (da decidere con l'utente)
-- **Budget**: la versione a moduli verificata costa circa 95-110 €, non 20-25 €. Per risparmiare si possono comprare su AliExpress i pezzi semplici (ESP32, cavetti, Wago), accettando tempi lunghi e pezzi non verificabili da qui.
-- Conferma dei prodotti della lista prima dell'acquisto.
+- Aggiungere il TVS 1.5KE20CA e un tester? (consigliati)
+- Cavo USB-C ↔ USB-C per alimentare l'ESP32 dal riduttore.
 
 ## 12. Cose ancora da fare
 - [ ] Acquisto dei moduli (utente)
