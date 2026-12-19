@@ -4,7 +4,7 @@
 
 File di progetto con tutte le informazioni aggiornate. Va aggiornato (con un commit) a ogni decisione o modifica.
 
-Ultimo aggiornamento: 2026-12-19 (lista AliExpress, ESP32 classico, modulo LINTTL3)
+Ultimo aggiornamento: 2026-12-19 (scelta la scheda Td5 già progettata da Simon Rafferty; versione a moduli sospesa)
 
 ---
 
@@ -15,7 +15,7 @@ Interfaccia di diagnostica per il **Land Rover Defender 90 Td5 (2004)**:
 - in seguito anche lo stato della centralina allarme;
 - si usa da **iPhone**: web app su GitHub Pages, aperta nel browser **Bluefy** (Bluetooth). In alternativa c'è il Wi-Fi da Safari.
 
-Tutto lo sviluppo e le istruzioni sono pensati per **Mac**. L'utente non salda e non crimpa: solo collegamenti a innesto, morsetti a vite e Wago a leva.
+Tutto lo sviluppo e le istruzioni sono pensati per **Mac**. All'inizio l'utente non voleva saldare; ora (2026-12-19) è disposto a saldare i pochi componenti grandi della scheda (presa OBD, modulo XIAO, regolatore).
 
 ## 2. Riferimento
 
@@ -42,14 +42,17 @@ J1962 a 16 pin, vicino alla leva delle ridotte, sotto il cubby box.
 | Fase | Stato |
 |---|---|
 | 0. Ricerca protocollo Td5 e repo | ✅ fatta (`docs/protocollo-td5.md`) |
-| 1. **Versione a moduli** (senza saldature), solo centralina motore | 🔄 in corso: componenti scelti dall'utente su AliExpress, schema v2 pronto, in attesa dell'acquisto |
-| 2. Firmware (moduli + futura scheda) | da fare |
-| 3. Web app iPhone (Bluefy) | da fare |
-| 4. Box stampato in 3D per i moduli | dopo l'arrivo dei moduli (servono le misure reali) |
-| 5. Centralina allarme (pin 8), secondo modulo linea K | eventualmente dopo |
-| 6. Scheda PCB su misura assemblata in fabbrica | **rimandata**: solo se la versione a moduli piace |
+| 1. **Scheda Td5 già progettata (Simon Rafferty, MIT)** fatta produrre da JLCPCB | 🔄 file di produzione pronti in [`hardware/scheda-td5/`](hardware/scheda-td5/); l'utente carica i file e ordina |
+| 2. Saldatura di presa OBD, XIAO ESP32-S3 e regolatore (utente) | dopo l'arrivo |
+| 3. Firmware | si parte dal firmware di Rafferty (MIT), da verificare e adattare alle regole del progetto |
+| 4. Web app iPhone | da decidere: quella integrata nella scheda (Wi-Fi, Safari) o la nostra per Bluefy |
+| 5. Guscio stampato in 3D | file STEP di Rafferty già nel repo (Bambu Studio apre i STEP) |
+| 6. Centralina allarme (pin 8) | eventualmente dopo |
+| — Versione a moduli | ⏸ **sospesa** (sezione 5, tenuta come riferimento) |
 
-## 5. Hardware – versione a moduli
+## 5. Hardware – versione a moduli (⏸ SOSPESA il 2026-12-19)
+
+> Sospesa: con le spese di importazione AliExpress (30,49 € su 21,15 € di pezzi) o con i prezzi Amazon costava quasi quanto un adattatore pronto. Tenuta come riferimento. L'ESP32 DUBEUYEW (Amazon, 14,99 €, micro-USB) visto dall'utente non serve più per la scheda: utile solo per prove del firmware.
 
 ### Lista della spesa (scelta dall'utente su AliExpress, 2026-12-19)
 
@@ -117,16 +120,22 @@ Il verso TX/RX va confermato dalla serigrafia del modulo. Secondo il manuale, il
 - **Staccare la spina OBD quando non si usa**: il pin 16 ha sempre 12 V.
 - Per programmare: USB-C dal Mac all'ESP32, con la spina OBD staccata dall'auto.
 
-## 6. Hardware – futura scheda PCB (rimandata)
+## 6. Hardware – scheda Td5 già progettata (✅ SCELTA ATTUALE)
 
-Da riprendere solo se la versione a moduli funziona e piace:
-- lo schema dell'articolo senza la parte CAN;
-- 2× L9637D (pin 7 e pin 8);
-- TVS sui 12 V e lettura della tensione di batteria;
-- presa J1962 femmina montata in fabbrica;
-- Gerber, BOM e CPL per JLCPCB/AIVON.
+Progetto aperto di **Simon Rafferty** ([Td5-Diagnostic-App](https://github.com/SimonRafferty/Td5-Diagnostic-App), licenza MIT, settembre 2026), usato **così com'è, senza modifiche**. Tutti i file e le istruzioni d'ordine sono in [`hardware/scheda-td5/`](hardware/scheda-td5/LEGGIMI.md).
 
-L'ordine e i pagamenti li fa l'utente.
+- Chiavetta 37,7 × 28,2 mm che si infila direttamente nella presa diagnosi.
+- Linea K con **L9637D** (pin 7), protezioni (Zener 27 V, Schottky SS34), regolatore 12 V → 5 V K7805-500R3, rilevazione tensione con comparatore TLV3691.
+- Modulo **Seeed XIAO ESP32-S3** (Wi-Fi + Bluetooth LE).
+- Fabbrica: **JLCPCB**. La fabbrica monta solo i componenti piccoli (15 pezzi SMD). L'utente salda: presa OBD maschio (16 piedini), XIAO ESP32-S3 (14 piazzole), regolatore (3 piedini).
+- R3 (510 Ω) nel BOM originale non aveva codice LCSC: assegnato **C23193** (UNI-ROYAL 0603WAF5100T5E, 510 Ω 0603).
+- L'ordine e i pagamenti li fa l'utente.
+
+### Alternativa pronta valutata
+OBDLink CX (Amazon.it 103,91 €) + app iPhone Td5 Monitor (9,99 €): funziona subito, ma costa di più. Tenuta come piano B.
+
+### Idee per una futura versione nostra (non ora)
+2× L9637D (pin 7 e 8), tutto montato in fabbrica, morsetti a vite al posto della presa saldata.
 
 ## 7. Firmware (Arduino / ESP32-S3)
 
@@ -177,19 +186,22 @@ L'ordine e i pagamenti li fa l'utente.
 | 2026-12-19 | ESP32 classico DevKitC invece dell'S3 per la versione a moduli |
 | 2026-12-19 | Linea K con modulo LIN Eletechsup LINTTL3 (TJA1021): il fast init da 25 ms è compatibile (timeout minimo 27 ms) |
 | 2026-12-19 | ESP32 alimentato dal riduttore tramite USB-C |
+| 2026-12-19 | **Versione a moduli sospesa** (costi simili a un adattatore pronto) |
+| 2026-12-19 | **Scelta la scheda Td5 di Simon Rafferty (MIT), senza modifiche**, prodotta da JLCPCB; la fabbrica monta i componenti SMD, l'utente salda presa OBD, XIAO e regolatore |
 
 ### Aperte (da decidere con l'utente)
-- Aggiungere il TVS 1.5KE20CA e un tester? (consigliati)
-- Cavo USB-C ↔ USB-C per alimentare l'ESP32 dal riduttore.
+- Firmware: usare quello di Rafferty (Wi-Fi + app) o il nostro con BLE per Bluefy?
+- Cancellazione errori: nel firmware di Rafferty c'è; da noi solo con doppia conferma.
 
 ## 12. Cose ancora da fare
-- [ ] Acquisto dei moduli (utente)
-- [ ] Firmware v1: test seriale della linea K (avvio, seed-key, giri, temperatura acqua)
-- [ ] Guida per caricare il firmware dal Mac
-- [ ] Firmware completo BLE + Wi-Fi
+- [x] File di produzione JLCPCB (Gerber, BOM, CPL) e anteprima
+- [ ] Ordine su JLCPCB (utente) — guida in `hardware/scheda-td5/LEGGIMI.md`
+- [ ] Acquisto a parte: XIAO ESP32-S3, presa OBD maschio da circuito, regolatore K7805-500R3, kit di saldatura (utente)
+- [ ] Guida alla saldatura con foto
+- [ ] Controllo del firmware di Rafferty (sola lettura, niente scritture) e guida per caricarlo dal Mac
 - [ ] Web app per iPhone
 - [ ] Trovare il PID della quantità di gasolio iniettata
-- [ ] Box 3D (dopo l'arrivo dei moduli)
+- [ ] Stampa del guscio 3D
 - [ ] Centralina allarme (pin 8)
 
 ## 13. Fonti tecniche
