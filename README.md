@@ -5,3 +5,5 @@ Interfaccia di diagnostica Bluetooth/Wi-Fi (linea K, protocollo Land Rover Td5) 
 > ⚠️ Usare solo a veicolo fermo, con quadro acceso. Mai durante la guida.
 
 Progetto in sviluppo.
+
+Tutte le informazioni del progetto: [PROGETTO.md](PROGETTO.md).
